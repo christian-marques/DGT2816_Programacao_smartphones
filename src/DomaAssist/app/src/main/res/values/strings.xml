@@ -2,4 +2,17 @@
 <resources>
     <string name="app_name">DomaAssist</string>
     <string name="status_inicial">Sistema iniciado</string>
+
+    <string name="audio_title">Dispositivos de áudio</string>
+
+    <string name="speaker_label">Alto-falante</string>
+    <string name="speaker_available">Disponível</string>
+    <string name="speaker_unavailable">Indisponível</string>
+
+    <string name="bluetooth_label">Fone Bluetooth</string>
+    <string name="bluetooth_connected">Conectado</string>
+    <string name="bluetooth_disconnected">Desconectado</string>
+
+    <string name="connect_bluetooth">Conectar Fone</string>
+    <string name="bluetooth_settings_unavailable">Configurações Bluetooth indisponíveis</string>
 </resources>
