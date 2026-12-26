@@ -196,6 +196,10 @@ public class MainActivity extends AppCompatActivity {
                 R.drawable.ic_audio_wave
         );
 
+        buttonVoice.setContentDescription(
+                getString(R.string.voice_listening)
+        );
+
         try {
 
             if (!voiceRecognitionHelper.startListening()) {
@@ -221,6 +225,10 @@ public class MainActivity extends AppCompatActivity {
 
         buttonVoice.setEnabled(true);
         buttonVoice.setAlpha(1.0f);
+
+        buttonVoice.setContentDescription(
+                getString(R.string.voice_command)
+        );
 
         buttonVoice.setImageResource(
                 R.drawable.ic_microphone

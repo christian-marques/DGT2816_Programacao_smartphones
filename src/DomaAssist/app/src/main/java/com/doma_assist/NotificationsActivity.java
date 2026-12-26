@@ -184,7 +184,7 @@ public class NotificationsActivity extends AppCompatActivity {
                 );
 
         long triggerTime =
-                SystemClock.elapsedRealtime() + 60000;
+                SystemClock.elapsedRealtime() + 10000;
 
         try {
 

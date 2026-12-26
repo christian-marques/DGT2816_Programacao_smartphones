@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.doma_assist.audio.AudioHelper;
 import com.doma_assist.voice.SpeechHelper;
 import com.doma_assist.voice.AutoPlaybackHelper;
+import com.doma_assist.notification.NotificationHelper;
 
 public class InstructionsActivity extends AppCompatActivity {
 
@@ -33,6 +34,28 @@ public class InstructionsActivity extends AppCompatActivity {
         speechHelper = new SpeechHelper(this);
 
         textInstruction = findViewById(R.id.textInstruction);
+
+        // Load custom notification content
+
+        String notificationTitle = getIntent().getStringExtra(
+                NotificationHelper.EXTRA_TITLE
+        );
+
+        String notificationContent = getIntent().getStringExtra(
+                NotificationHelper.EXTRA_CONTENT
+        );
+
+        TextView textSubtitle = findViewById(R.id.textSubtitle);
+
+        if (notificationTitle != null) {
+
+            textSubtitle.setText(notificationTitle);
+        }
+
+        if (notificationContent != null) {
+
+            textInstruction.setText(notificationContent);
+        }
 
         // Instruction playback
         Button buttonListen = findViewById(R.id.buttonListen);

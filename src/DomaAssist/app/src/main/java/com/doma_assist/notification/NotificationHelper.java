@@ -35,6 +35,10 @@ public class NotificationHelper {
     public static final int TYPE_INSTRUCTION = 102;
     public static final int TYPE_ALERT = 103;
     public static final int TYPE_REMINDER = 104;
+    public static final String EXTRA_TITLE =
+            "com.doma_assist.NOTIFICATION_TITLE";
+    public static final String EXTRA_CONTENT =
+            "com.doma_assist.NOTIFICATION_CONTENT";
 
     private final Context context;
 
@@ -207,6 +211,16 @@ public class NotificationHelper {
         intent.putExtra(
                 MainActivity.EXTRA_AUTO_PLAY,
                 true
+        );
+
+        intent.putExtra(
+                EXTRA_TITLE,
+                context.getString(titleResource)
+        );
+
+        intent.putExtra(
+                EXTRA_CONTENT,
+                context.getString(contentResource)
         );
 
         intent.addFlags(
