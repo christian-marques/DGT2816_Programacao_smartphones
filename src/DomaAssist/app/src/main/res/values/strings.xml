@@ -28,4 +28,8 @@
     <string name="menu_settings">Configurações</string>
 
     <string name="back">voltar</string>
+
+    <string name="message_subtitle">Comunicado interno</string>
+    <string name="message_content">A reunião da equipe começará às 10 horas.</string>
+    <string name="listen_message">Ouvir mensagem</string>
 </resources>

@@ -17,8 +17,19 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
 
-        Button buttonSettings = findViewById(R.id.buttonSettings);
+        // Messages navigation
+        Button buttonMessages = findViewById(R.id.buttonMessages);
+        buttonMessages.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    MessagesActivity.class
+            );
 
+            startActivity(intent);
+        });
+
+
+        Button buttonSettings = findViewById(R.id.buttonSettings);
         buttonSettings.setOnClickListener(v -> {
             Intent intent = new Intent(
                     MainActivity.this,
