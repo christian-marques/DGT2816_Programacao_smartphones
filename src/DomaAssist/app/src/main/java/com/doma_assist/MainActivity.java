@@ -28,6 +28,16 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        // Instructions navigation
+        Button buttonInstructions = findViewById(R.id.buttonInstructions);
+        buttonInstructions.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    InstructionsActivity.class
+            );
+
+            startActivity(intent);
+        });
 
         Button buttonSettings = findViewById(R.id.buttonSettings);
         buttonSettings.setOnClickListener(v -> {
