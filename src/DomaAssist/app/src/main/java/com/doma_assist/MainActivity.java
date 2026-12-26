@@ -1,5 +1,4 @@
 package com.doma_assist;
-
 import android.os.Bundle;
 import android.widget.TextView;
 import android.content.Intent;
@@ -12,12 +11,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.doma_assist.audio.AudioHelper;
 import com.doma_assist.audio.AudioMonitor;
+import com.doma_assist.voice.SpeechHelper;
 
 
 public class MainActivity extends AppCompatActivity {
 
     private AudioHelper audioHelper;
     private AudioMonitor audioMonitor;
+    private SpeechHelper speechHelper;
 
     private TextView textSpeaker;
     private TextView textBluetooth;
@@ -47,6 +48,13 @@ public class MainActivity extends AppCompatActivity {
         Button buttonBluetooth = findViewById(R.id.buttonBluetooth);
         buttonBluetooth.setOnClickListener(
                 v -> openBluetoothSettings());
+
+        // Initialize speech engine
+        speechHelper = new SpeechHelper(this);
+        // Configure audio test button
+        Button buttonTestAudio = findViewById(R.id.buttonTestAudio);
+        buttonTestAudio.setOnClickListener(
+                v -> testAudio());
     }
 
     @Override
@@ -67,6 +75,16 @@ public class MainActivity extends AppCompatActivity {
         audioMonitor.stopMonitoring();
 
         super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        if (speechHelper != null) {
+            speechHelper.shutdown();
+        }
+
+        super.onDestroy();
     }
     private void openBluetoothSettings() {
 
@@ -112,5 +130,41 @@ public class MainActivity extends AppCompatActivity {
         textBluetooth.setTextColor(getColor(bluetoothConnected
                 ? R.color.status_available
                 : R.color.status_unavailable));
+    }
+    private void testAudio() {
+
+        // Check available audio outputs
+        if (!audioHelper.isSpeakerAvailable()
+                && !audioHelper.isBluetoothHeadsetConnected()) {
+
+            Toast.makeText(
+                    this,
+                    R.string.audio_output_unavailable,
+                    Toast.LENGTH_SHORT).show();
+
+            return;
+        }
+
+        // Check speech engine availability
+        if (!speechHelper.isReady()) {
+
+            Toast.makeText(
+                    this,
+                    R.string.speech_unavailable,
+                    Toast.LENGTH_SHORT).show();
+
+            return;
+        }
+
+        // Play test message
+        boolean started = speechHelper.speak(
+                getString(R.string.test_audio_message));
+
+        if (!started) {
+            Toast.makeText(
+                    this,
+                    R.string.speech_error,
+                    Toast.LENGTH_SHORT).show();
+        }
     }
 }

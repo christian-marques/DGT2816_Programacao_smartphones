@@ -15,4 +15,10 @@
 
     <string name="connect_bluetooth">Conectar Fone</string>
     <string name="bluetooth_settings_unavailable">Configurações Bluetooth indisponíveis</string>
+
+    <string name="test_audio">Testar áudio</string>
+    <string name="test_audio_message">Olá! Bem-vindo ao DomaAssist. O sistema de assistência por voz está funcionando corretamente.</string>
+    <string name="speech_unavailable">Sistema de voz indisponível</string>
+    <string name="audio_output_unavailable">Nenhuma saída de áudio disponível</string>
+    <string name="speech_error">Não foi possível iniciar a reprodução</string>
 </resources>
