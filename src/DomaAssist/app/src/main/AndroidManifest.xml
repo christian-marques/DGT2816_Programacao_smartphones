@@ -56,6 +56,10 @@
             android:taskAffinity="com.doma_assist.main" />
         <activity
             android:name=".InstructionsActivity"
+            android:exported="false"
+            android:taskAffinity="com.doma_assist.main" />
+        <activity
+            android:name=".AlertsActivity"
             android:taskAffinity="com.doma_assist.main"
             android:exported="false" />
     </application>

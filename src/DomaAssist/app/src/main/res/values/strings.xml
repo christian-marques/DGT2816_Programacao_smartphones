@@ -36,4 +36,9 @@
     <string name="instruction_subtitle">Orientação operacional</string>
     <string name="instruction_content">Siga para o setor B e aguarde orientação do supervisor.</string>
     <string name="listen_instruction">Ouvir instrução</string>
+
+    <string name="alert_title">Alerta de segurança</string>
+    <string name="alert_subtitle">Atenção imediata</string>
+    <string name="alert_content">Dirija-se ao ponto de encontro.</string>
+    <string name="listen_alert">Ouvir alerta</string>
 </resources>

@@ -39,6 +39,18 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        // Alerts navigation
+        Button buttonAlerts = findViewById(R.id.buttonAlerts);
+        buttonAlerts.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    AlertsActivity.class
+            );
+
+            startActivity(intent);
+        });
+
+        //Config
         Button buttonSettings = findViewById(R.id.buttonSettings);
         buttonSettings.setOnClickListener(v -> {
             Intent intent = new Intent(
