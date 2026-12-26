@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideTop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.10" />
+
+    <!-- Application title -->
+
+    <TextView
+        android:id="@+id/textTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/guideTop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Messages -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonMessages"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:minHeight="0dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:padding="0dp"
+        android:backgroundTint="#245A91"
+        android:text="@string/menu_messages"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:textSize="11sp"
+        android:letterSpacing="0"
+        app:cornerRadius="24dp"
+        app:layout_constraintWidth_percent="0.68"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintTop_toBottomOf="@id/textTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Instructions -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonInstructions"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="3dp"
+        android:minHeight="0dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:padding="0dp"
+        android:backgroundTint="#286B48"
+        android:text="@string/menu_instructions"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:textSize="11sp"
+        android:letterSpacing="0"
+        app:cornerRadius="24dp"
+        app:layout_constraintWidth_percent="0.76"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintTop_toBottomOf="@id/buttonMessages"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Security alerts -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonAlerts"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="3dp"
+        android:minHeight="0dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:padding="0dp"
+        android:backgroundTint="#A33232"
+        android:text="@string/menu_alerts"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:textSize="11sp"
+        android:letterSpacing="0"
+        app:cornerRadius="24dp"
+        app:layout_constraintWidth_percent="0.76"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintTop_toBottomOf="@id/buttonInstructions"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Audio settings -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonSettings"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="3dp"
+        android:minHeight="0dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:padding="0dp"
+        android:backgroundTint="#424242"
+        android:text="@string/menu_settings"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:textSize="11sp"
+        android:letterSpacing="0"
+        app:cornerRadius="24dp"
+        app:layout_constraintWidth_percent="0.68"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintTop_toBottomOf="@id/buttonAlerts"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Voice recognition -->
+
+    <ImageButton
+        android:id="@+id/buttonVoice"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_microphone"
+        android:scaleType="centerInside"
+        android:contentDescription="@string/voice_command"
+        app:layout_constraintTop_toBottomOf="@id/buttonSettings"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

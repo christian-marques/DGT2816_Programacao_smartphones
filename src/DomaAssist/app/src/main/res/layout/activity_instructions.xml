@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212">
+    android:background="@color/doma_background">
 
     <!-- Relative screen positions -->
 
@@ -14,7 +14,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.17" />
+        app:layout_constraintGuide_percent="0.10" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideButton"
@@ -31,13 +31,15 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/menu_instructions"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textStyle="bold"
         android:textSize="15sp"
         app:layout_constraintWidth_percent="0.78"
         app:layout_constraintTop_toBottomOf="@id/guideTitle"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        android:drawableTop="@drawable/ic_instructions_small"
+        android:drawablePadding="2dp" />
 
     <!-- Instruction category -->
 
@@ -47,7 +49,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="@string/instruction_subtitle"
-        android:textColor="#B0B0B0"
+        android:textColor="@color/doma_text_secondary"
         android:textSize="11sp"
         app:layout_constraintTop_toBottomOf="@id/textTitle"
         app:layout_constraintStart_toStartOf="parent"
@@ -61,7 +63,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/instruction_content"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textSize="13sp"
         app:layout_constraintWidth_percent="0.78"
         app:layout_constraintTop_toBottomOf="@id/textSubtitle"
@@ -79,9 +81,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#286B48"
+        android:backgroundTint="@color/doma_green"
         android:text="@string/listen_instruction"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="12sp"
         android:letterSpacing="0"
@@ -90,7 +92,12 @@
         app:layout_constraintHeight_percent="0.15"
         app:layout_constraintTop_toBottomOf="@id/guideButton"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_speaker"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <!-- Back navigation -->
 

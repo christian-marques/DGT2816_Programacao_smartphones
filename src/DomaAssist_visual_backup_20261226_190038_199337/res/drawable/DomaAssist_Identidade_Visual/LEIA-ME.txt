@@ -1,0 +1,8 @@
+DomaAssist - Identidade visual
+1. Extraia este ZIP em uma pasta separada do projeto.
+2. No PowerShell, dentro da pasta extraida, execute:
+   python .\aplicar_visual.py
+3. Informe o caminho da pasta DomaAssist (a que contem app e gradlew.bat).
+4. O script faz backup completo de res numa pasta vizinha ao projeto e altera somente recursos visuais. Nao altera Java ou manifesto.
+5. Compile e teste os layouts. Se necessario, restaure res a partir do backup.
+O pacote inclui os XML vetoriais individuais em res/drawable. Use o script para criar as cores ausentes e integrar os recursos automaticamente.

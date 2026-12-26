@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <!-- Relative screen positions -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideIcon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.12" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.62" />
+
+    <!-- Warning icon -->
+
+    <ImageView
+        android:id="@+id/imageWarning"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/ic_warning"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"
+        app:layout_constraintWidth_percent="0.12"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintTop_toBottomOf="@id/guideIcon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Alert title -->
+
+    <TextView
+        android:id="@+id/textTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/alert_title"
+        android:textColor="#EF5350"
+        android:textStyle="bold"
+        android:textSize="13sp"
+        app:layout_constraintWidth_percent="0.80"
+        app:layout_constraintTop_toBottomOf="@id/imageWarning"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Alert category -->
+
+    <TextView
+        android:id="@+id/textSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/alert_subtitle"
+        android:textColor="#B0B0B0"
+        android:textSize="11sp"
+        app:layout_constraintTop_toBottomOf="@id/textTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Alert content -->
+
+    <TextView
+        android:id="@+id/textAlert"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/alert_content"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        app:layout_constraintWidth_percent="0.76"
+        app:layout_constraintTop_toBottomOf="@id/textSubtitle"
+        app:layout_constraintBottom_toTopOf="@id/guideButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Alert playback -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonListen"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:minHeight="0dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:padding="0dp"
+        android:backgroundTint="#A33232"
+        android:text="@string/listen_alert"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:textSize="12sp"
+        android:letterSpacing="0"
+        app:cornerRadius="24dp"
+        app:layout_constraintWidth_percent="0.68"
+        app:layout_constraintHeight_percent="0.15"
+        app:layout_constraintTop_toBottomOf="@id/guideButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Back navigation -->
+
+    <Button
+        android:id="@+id/buttonBack"
+        style="@style/DomaBackButton"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:minHeight="48dp"
+        android:text="@string/back"
+        app:layout_constraintWidth_percent="0.30"
+        app:layout_constraintTop_toBottomOf="@id/buttonListen"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

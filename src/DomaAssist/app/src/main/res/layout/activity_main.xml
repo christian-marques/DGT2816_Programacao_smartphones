@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212">
+    android:background="@color/doma_background">
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideTop"
@@ -21,7 +21,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/app_name"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textSize="15sp"
         android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/guideTop"
@@ -39,9 +39,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#245A91"
+        android:backgroundTint="@color/doma_blue"
         android:text="@string/menu_messages"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="11sp"
         android:letterSpacing="0"
@@ -50,7 +50,12 @@
         app:layout_constraintHeight_percent="0.12"
         app:layout_constraintTop_toBottomOf="@id/textTitle"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_messages"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <!-- Instructions -->
 
@@ -63,9 +68,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#286B48"
+        android:backgroundTint="@color/doma_green"
         android:text="@string/menu_instructions"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="11sp"
         android:letterSpacing="0"
@@ -74,7 +79,12 @@
         app:layout_constraintHeight_percent="0.12"
         app:layout_constraintTop_toBottomOf="@id/buttonMessages"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_instructions"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <!-- Security alerts -->
 
@@ -87,9 +97,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#A33232"
+        android:backgroundTint="@color/doma_red"
         android:text="@string/menu_alerts"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="11sp"
         android:letterSpacing="0"
@@ -98,7 +108,12 @@
         app:layout_constraintHeight_percent="0.12"
         app:layout_constraintTop_toBottomOf="@id/buttonInstructions"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_warning"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <!-- Audio settings -->
 
@@ -111,9 +126,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#424242"
+        android:backgroundTint="@color/doma_gray"
         android:text="@string/menu_settings"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="11sp"
         android:letterSpacing="0"
@@ -122,7 +137,12 @@
         app:layout_constraintHeight_percent="0.12"
         app:layout_constraintTop_toBottomOf="@id/buttonAlerts"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_settings"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <!-- Voice recognition -->
 

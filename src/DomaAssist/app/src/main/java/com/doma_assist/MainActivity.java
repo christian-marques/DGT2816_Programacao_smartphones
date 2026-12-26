@@ -190,7 +190,11 @@ public class MainActivity extends AppCompatActivity {
         recognitionActive = true;
 
         buttonVoice.setEnabled(false);
-        buttonVoice.setAlpha(0.5f);
+        buttonVoice.setAlpha(1.0f);
+
+        buttonVoice.setImageResource(
+                R.drawable.ic_audio_wave
+        );
 
         try {
 
@@ -217,6 +221,10 @@ public class MainActivity extends AppCompatActivity {
 
         buttonVoice.setEnabled(true);
         buttonVoice.setAlpha(1.0f);
+
+        buttonVoice.setImageResource(
+                R.drawable.ic_microphone
+        );
     }
 
     // Interpret and execute commands

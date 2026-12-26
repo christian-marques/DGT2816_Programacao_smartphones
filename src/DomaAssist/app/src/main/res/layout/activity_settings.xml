@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212">
+    android:background="@color/doma_background">
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideTop"
@@ -19,7 +19,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/menu_settings"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textSize="15sp"
         android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/guideTop"
@@ -35,9 +35,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#245A91"
+        android:backgroundTint="@color/doma_blue"
         android:text="@string/audio_title"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="12sp"
         android:letterSpacing="0"
@@ -46,7 +46,12 @@
         app:layout_constraintHeight_percent="0.17"
         app:layout_constraintTop_toBottomOf="@id/textTitle"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_speaker"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonNotifications"
@@ -57,9 +62,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#424242"
+        android:backgroundTint="@color/doma_gray"
         android:text="@string/menu_notifications"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="12sp"
         android:letterSpacing="0"
@@ -68,7 +73,12 @@
         app:layout_constraintHeight_percent="0.17"
         app:layout_constraintTop_toBottomOf="@id/buttonAudioSettings"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_notification"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <Button
         android:id="@+id/buttonBack"

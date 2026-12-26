@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212">
+    android:background="@color/doma_background">
 
     <!-- Relative vertical positions -->
 
@@ -66,7 +66,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/audio_title"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textStyle="bold"
         android:textSize="13sp"
         app:layout_constraintWidth_percent="0.78"
@@ -93,7 +93,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/speaker_label"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/doma_text_primary"
             android:textSize="11sp" />
 
         <TextView
@@ -111,7 +111,7 @@
         android:id="@+id/dividerAudio"
         android:layout_width="0dp"
         android:layout_height="1dp"
-        android:background="#333333"
+        android:background="@color/doma_divider"
         app:layout_constraintWidth_percent="0.76"
         app:layout_constraintTop_toBottomOf="@id/guideDivider"
         app:layout_constraintStart_toStartOf="parent"
@@ -136,7 +136,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/bluetooth_label"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/doma_text_primary"
             android:textSize="11sp" />
 
         <TextView
@@ -158,9 +158,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#245A91"
+        android:backgroundTint="@color/doma_blue"
         android:text="@string/connect_bluetooth"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="11sp"
         android:letterSpacing="0"
@@ -169,7 +169,12 @@
         app:layout_constraintHeight_percent="0.13"
         app:layout_constraintTop_toBottomOf="@id/guideButtons"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_bluetooth"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <!-- Audio playback button -->
 
@@ -181,9 +186,9 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:padding="0dp"
-        android:backgroundTint="#286B48"
+        android:backgroundTint="@color/doma_green"
         android:text="@string/test_audio"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/doma_text_primary"
         android:textAllCaps="false"
         android:textSize="11sp"
         android:letterSpacing="0"
@@ -192,7 +197,12 @@
         app:layout_constraintHeight_percent="0.13"
         app:layout_constraintTop_toBottomOf="@id/guideTestAudio"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:icon="@drawable/ic_speaker"
+        app:iconSize="14dp"
+        app:iconPadding="4dp"
+        app:iconTint="@color/doma_text_primary"
+        app:iconGravity="textStart" />
 
     <!-- Back navigation -->
 
