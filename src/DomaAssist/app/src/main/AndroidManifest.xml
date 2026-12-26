@@ -5,7 +5,6 @@
     <uses-feature
         android:name="android.hardware.type.watch"
         android:required="true" />
-
     <uses-feature
         android:name="android.hardware.microphone"
         android:required="false" />
@@ -18,7 +17,6 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
-
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
@@ -33,10 +31,14 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DomaAssist">
-
         <meta-data
             android:name="com.google.android.wearable.standalone"
             android:value="true" />
+
+        <activity
+            android:name=".AudioSettingsActivity"
+            android:taskAffinity="com.doma_assist.main"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"

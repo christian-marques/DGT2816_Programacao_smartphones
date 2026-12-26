@@ -21,4 +21,11 @@
     <string name="speech_unavailable">Sistema de voz indisponível</string>
     <string name="audio_output_unavailable">Nenhuma saída de áudio disponível</string>
     <string name="speech_error">Não foi possível iniciar a reprodução</string>
+
+    <string name="menu_messages">Mensagens</string>
+    <string name="menu_instructions">Instruções</string>
+    <string name="menu_alerts">Alertas de segurança</string>
+    <string name="menu_settings">Configurações</string>
+
+    <string name="back">voltar</string>
 </resources>
