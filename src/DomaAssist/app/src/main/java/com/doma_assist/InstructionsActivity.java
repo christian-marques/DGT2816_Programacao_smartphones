@@ -9,12 +9,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.doma_assist.audio.AudioHelper;
 import com.doma_assist.voice.SpeechHelper;
+import com.doma_assist.voice.AutoPlaybackHelper;
 
 public class InstructionsActivity extends AppCompatActivity {
 
     private SpeechHelper speechHelper;
     private AudioHelper audioHelper;
     private TextView textInstruction;
+    private final AutoPlaybackHelper autoPlaybackHelper =
+            new AutoPlaybackHelper();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +41,21 @@ public class InstructionsActivity extends AppCompatActivity {
         // Back navigation
         Button buttonBack = findViewById(R.id.buttonBack);
         buttonBack.setOnClickListener(v -> finish());
+
+        // Automatic voice playback
+        if (getIntent().getBooleanExtra(
+                MainActivity.EXTRA_AUTO_PLAY,
+                false)) {
+
+            getIntent().removeExtra(
+                    MainActivity.EXTRA_AUTO_PLAY
+            );
+
+            autoPlaybackHelper.start(
+                    speechHelper,
+                    this::listenInstruction
+            );
+        }
     }
 
     private void listenInstruction() {
@@ -81,6 +99,8 @@ public class InstructionsActivity extends AppCompatActivity {
 
     @Override
     protected void onStop() {
+
+        autoPlaybackHelper.cancel();
 
         if (speechHelper != null) {
             speechHelper.stop();

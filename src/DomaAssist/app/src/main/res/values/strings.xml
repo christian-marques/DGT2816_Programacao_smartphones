@@ -41,4 +41,15 @@
     <string name="alert_subtitle">Atenção imediata</string>
     <string name="alert_content">Dirija-se ao ponto de encontro.</string>
     <string name="listen_alert">Ouvir alerta</string>
+
+    <string name="voice_command">Comando de voz</string>
+    <string name="voice_listening">Ouvindo...</string>
+    <string name="voice_recognition_unavailable">Reconhecimento de voz indisponível neste dispositivo.</string>
+    <string name="voice_permission_denied">Permissão de microfone não concedida.</string>
+    <string name="voice_start_error">Não foi possível iniciar o reconhecimento de voz.</string>
+    <string name="voice_error">Falha no reconhecimento de voz. Código: %1$d</string>
+    <string name="voice_recognized">Comando: %1$s</string>
+    <string name="voice_unknown">Não reconheci o comando. Tente novamente ou diga ajuda.</string>
+    <string name="voice_help">Você pode dizer: ouvir mensagens, ouvir instruções, ouvir alertas, abrir configurações ou testar áudio.</string>
+    <string name="voice_no_match">Não consegui entender sua fala. Tente novamente.</string>
 </resources>
