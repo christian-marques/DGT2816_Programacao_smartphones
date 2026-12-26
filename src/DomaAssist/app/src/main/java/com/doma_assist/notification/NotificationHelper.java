@@ -1,0 +1,260 @@
+package com.doma_assist.notification;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
+
+import com.doma_assist.AlertsActivity;
+import com.doma_assist.InstructionsActivity;
+import com.doma_assist.MainActivity;
+import com.doma_assist.MessagesActivity;
+import com.doma_assist.R;
+
+public class NotificationHelper {
+
+    private static final String CHANNEL_GENERAL =
+            "doma_general";
+
+    private static final String CHANNEL_ALERTS =
+            "doma_alerts";
+
+    private static final String CHANNEL_REMINDERS =
+            "doma_reminders";
+
+    public static final int TYPE_MESSAGE = 101;
+    public static final int TYPE_INSTRUCTION = 102;
+    public static final int TYPE_ALERT = 103;
+    public static final int TYPE_REMINDER = 104;
+
+    private final Context context;
+
+    public NotificationHelper(Context context) {
+
+        this.context = context.getApplicationContext();
+
+        createChannels();
+    }
+
+    // Notification channels
+
+    private void createChannels() {
+
+        NotificationManager manager =
+                context.getSystemService(
+                        NotificationManager.class
+                );
+
+        if (manager == null) {
+            return;
+        }
+
+        NotificationChannel generalChannel =
+                new NotificationChannel(
+                        CHANNEL_GENERAL,
+                        context.getString(
+                                R.string.notification_channel_general
+                        ),
+                        NotificationManager.IMPORTANCE_DEFAULT
+                );
+
+        NotificationChannel alertChannel =
+                new NotificationChannel(
+                        CHANNEL_ALERTS,
+                        context.getString(
+                                R.string.notification_channel_alerts
+                        ),
+                        NotificationManager.IMPORTANCE_HIGH
+                );
+
+        NotificationChannel reminderChannel =
+                new NotificationChannel(
+                        CHANNEL_REMINDERS,
+                        context.getString(
+                                R.string.notification_channel_reminders
+                        ),
+                        NotificationManager.IMPORTANCE_DEFAULT
+                );
+
+        manager.createNotificationChannel(generalChannel);
+        manager.createNotificationChannel(alertChannel);
+        manager.createNotificationChannel(reminderChannel);
+    }
+
+    // Permission validation
+
+    public boolean canNotify() {
+
+        if (Build.VERSION.SDK_INT >= 33) {
+
+            if (ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED) {
+
+                return false;
+            }
+        }
+
+        return NotificationManagerCompat
+                .from(context)
+                .areNotificationsEnabled();
+    }
+
+    // Select notification type
+
+    public boolean sendNotification(int type) {
+
+        switch (type) {
+
+            case TYPE_MESSAGE:
+
+                return showNotification(
+                        TYPE_MESSAGE,
+                        CHANNEL_GENERAL,
+                        R.string.message_subtitle,
+                        R.string.message_content,
+                        MessagesActivity.class,
+                        NotificationCompat.PRIORITY_DEFAULT
+                );
+
+            case TYPE_INSTRUCTION:
+
+                return showNotification(
+                        TYPE_INSTRUCTION,
+                        CHANNEL_GENERAL,
+                        R.string.instruction_subtitle,
+                        R.string.instruction_content,
+                        InstructionsActivity.class,
+                        NotificationCompat.PRIORITY_DEFAULT
+                );
+
+            case TYPE_ALERT:
+
+                return showNotification(
+                        TYPE_ALERT,
+                        CHANNEL_ALERTS,
+                        R.string.alert_title,
+                        R.string.alert_content,
+                        AlertsActivity.class,
+                        NotificationCompat.PRIORITY_HIGH
+                );
+
+            case TYPE_REMINDER:
+
+                return showNotification(
+                        TYPE_REMINDER,
+                        CHANNEL_REMINDERS,
+                        R.string.reminder_title,
+                        R.string.reminder_content,
+                        InstructionsActivity.class,
+                        NotificationCompat.PRIORITY_DEFAULT
+                );
+
+            default:
+                return false;
+        }
+    }
+
+    // Build and display notification
+
+    @SuppressLint("MissingPermission")
+    private boolean showNotification(
+            int notificationId,
+            String channel,
+            int titleResource,
+            int contentResource,
+            Class<?> targetActivity,
+            int priority) {
+
+        if (!canNotify()) {
+            return false;
+        }
+
+        NotificationManager manager =
+                context.getSystemService(
+                        NotificationManager.class
+                );
+
+        if (manager == null) {
+            return false;
+        }
+
+        NotificationChannel notificationChannel =
+                manager.getNotificationChannel(channel);
+
+        if (notificationChannel == null
+                || notificationChannel.getImportance()
+                == NotificationManager.IMPORTANCE_NONE) {
+
+            return false;
+        }
+
+        Intent intent = new Intent(
+                context,
+                targetActivity
+        );
+
+        intent.putExtra(
+                MainActivity.EXTRA_AUTO_PLAY,
+                true
+        );
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+        );
+
+        PendingIntent pendingIntent =
+                PendingIntent.getActivity(
+                        context,
+                        notificationId,
+                        intent,
+                        PendingIntent.FLAG_UPDATE_CURRENT
+                                | PendingIntent.FLAG_IMMUTABLE
+                );
+
+        String title =
+                context.getString(titleResource);
+
+        String content =
+                context.getString(contentResource);
+
+        NotificationCompat.Builder builder =
+                new NotificationCompat.Builder(
+                        context,
+                        channel
+                )
+                        .setSmallIcon(R.drawable.ic_notification)
+                        .setContentTitle(title)
+                        .setContentText(content)
+                        .setStyle(
+                                new NotificationCompat.BigTextStyle()
+                                        .bigText(content)
+                        )
+                        .setPriority(priority)
+                        .setAutoCancel(true)
+                        .setContentIntent(pendingIntent);
+
+        try {
+
+            NotificationManagerCompat
+                    .from(context)
+                    .notify(notificationId, builder.build());
+
+            return true;
+
+        } catch (SecurityException e) {
+
+            return false;
+        }
+    }
+}

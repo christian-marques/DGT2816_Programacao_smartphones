@@ -22,6 +22,8 @@
         </intent>
     </queries>
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -60,6 +62,19 @@
             android:taskAffinity="com.doma_assist.main" />
         <activity
             android:name=".AlertsActivity"
+            android:exported="false"
+            android:taskAffinity="com.doma_assist.main" />
+
+        <receiver
+            android:name=".notification.ReminderReceiver"
+            android:exported="false" />
+
+        <activity
+            android:name=".NotificationsActivity"
+            android:exported="false"
+            android:taskAffinity="com.doma_assist.main" />
+        <activity
+            android:name=".SettingsActivity"
             android:taskAffinity="com.doma_assist.main"
             android:exported="false" />
     </application>

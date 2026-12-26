@@ -76,7 +76,7 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(R.id.buttonSettings)
                 .setOnClickListener(v ->
-                        openScreen(AudioSettingsActivity.class, false));
+                        openScreen(SettingsActivity.class, false));
 
         // Voice recognition
 
@@ -241,7 +241,7 @@ public class MainActivity extends AppCompatActivity {
                 break;
 
             case SETTINGS:
-                openScreen(AudioSettingsActivity.class, false);
+                openScreen(SettingsActivity.class, false);
                 break;
 
             case TEST_AUDIO:
