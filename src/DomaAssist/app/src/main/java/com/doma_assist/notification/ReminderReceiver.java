@@ -4,6 +4,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+/**
+ * Recebe o disparo do lembrete programado e solicita a publicação da notificação
+ * local.
+ */
 public class ReminderReceiver extends BroadcastReceiver {
 
     @Override

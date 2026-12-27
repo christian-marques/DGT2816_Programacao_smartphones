@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Wear OS -->
+    <!-- Recursos de hardware do Wear OS. -->
     <uses-feature
         android:name="android.hardware.type.watch"
         android:required="true" />
@@ -9,10 +9,10 @@
         android:name="android.hardware.microphone"
         android:required="false" />
 
-    <!-- Permissions -->
+    <!-- Permissão de captura de áudio. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-    <!-- Voice services -->
+    <!-- Visibilidade dos serviços de síntese e reconhecimento de voz. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
@@ -22,6 +22,7 @@
         </intent>
     </queries>
 
+    <!-- Permissão de publicação de notificações nas versões compatíveis. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
@@ -61,6 +62,7 @@
             android:exported="false"
             android:taskAffinity="com.doma_assist.main" />
 
+        <!-- Recebe o disparo do lembrete local programado. -->
         <receiver
             android:name=".notification.ReminderReceiver"
             android:exported="false" />
@@ -73,6 +75,7 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:taskAffinity="com.doma_assist.main" />
+        <!-- Ponto de entrada do aplicativo. -->
         <activity
             android:name=".SplashActivity"
             android:exported="true"

@@ -5,6 +5,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
+    <!-- Escala de 70% para preservar a margem interna do ícone adaptativo. -->
     <group
         android:pivotX="54"
         android:pivotY="54"

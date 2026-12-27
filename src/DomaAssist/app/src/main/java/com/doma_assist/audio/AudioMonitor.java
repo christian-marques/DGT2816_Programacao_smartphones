@@ -7,12 +7,22 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 
+/**
+ * Monitora alterações nos dispositivos de áudio e comunica a interface na thread
+ * principal.
+ */
 public class AudioMonitor {
 
     private final AudioManager audioManager;
     private final Runnable onAudioChanged;
     private boolean monitoring = false;
 
+    /**
+     * Configura o monitor e a ação executada quando as saídas de áudio mudam.
+     *
+     * @param context Contexto utilizado para acessar o serviço de áudio.
+     * @param onAudioChanged Ação de atualização executada na thread principal.
+     */
     public AudioMonitor(Context context, Runnable onAudioChanged) {
 
         this.audioManager = (AudioManager)
@@ -41,7 +51,9 @@ public class AudioMonitor {
                 }
             };
 
-    // Starts audio device monitoring
+    /**
+     * Registra o monitoramento na thread principal, evitando registros duplicados.
+     */
     public void startMonitoring() {
 
         if (audioManager != null && !monitoring) {
@@ -54,7 +66,10 @@ public class AudioMonitor {
         }
     }
 
-    // Stops audio device monitoring
+    /**
+     * Remove o callback registrado para evitar atualizações fora do ciclo de vida
+     * da tela.
+     */
     public void stopMonitoring() {
 
         if (audioManager != null && monitoring) {

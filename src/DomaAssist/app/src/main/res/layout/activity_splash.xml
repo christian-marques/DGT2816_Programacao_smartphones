@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/doma_background">
 
-    <!-- Application logo -->
+    <!-- Logotipo da abertura. -->
 
     <ImageView
         android:id="@+id/splashLogo"
@@ -24,7 +24,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintVertical_bias="0.35" />
 
-    <!-- Application name -->
+    
 
     <TextView
         android:id="@+id/splashTitle"
@@ -40,7 +40,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Loading animation -->
+    <!-- Indicador visual da abertura, sem medição de progresso real. -->
 
     <ProgressBar
         android:id="@+id/splashProgress"

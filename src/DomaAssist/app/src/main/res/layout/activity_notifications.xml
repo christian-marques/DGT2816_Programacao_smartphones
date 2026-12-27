@@ -26,6 +26,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Opções de simulação de notificações locais. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonNotifyMessage"
         android:layout_width="0dp"

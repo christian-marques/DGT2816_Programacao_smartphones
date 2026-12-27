@@ -11,6 +11,10 @@ import com.doma_assist.audio.AudioHelper;
 import com.doma_assist.voice.SpeechHelper;
 import com.doma_assist.voice.AutoPlaybackHelper;
 
+/**
+ * Apresenta alertas de segurança demonstrativos e permite sua leitura manual ou
+ * automática.
+ */
 public class AlertsActivity extends AppCompatActivity {
 
     private SpeechHelper speechHelper;
@@ -34,15 +38,13 @@ public class AlertsActivity extends AppCompatActivity {
 
         textAlert = findViewById(R.id.textAlert);
 
-        // Alert playback
         Button buttonListen = findViewById(R.id.buttonListen);
         buttonListen.setOnClickListener(v -> listenAlert());
 
-        // Back navigation
         Button buttonBack = findViewById(R.id.buttonBack);
         buttonBack.setOnClickListener(v -> finish());
 
-        // Automatic voice playback
+        // Consome a solicitação de reprodução automática uma única vez.
         if (getIntent().getBooleanExtra(
                 MainActivity.EXTRA_AUTO_PLAY,
                 false)) {

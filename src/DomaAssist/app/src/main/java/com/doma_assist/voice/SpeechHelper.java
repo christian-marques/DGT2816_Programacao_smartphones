@@ -6,12 +6,20 @@ import android.speech.tts.TextToSpeech;
 
 import java.util.Locale;
 
+/**
+ * Gerencia o mecanismo de síntese de voz em português do Brasil e seu ciclo de
+ * vida.
+ */
 public class SpeechHelper {
 
     private TextToSpeech textToSpeech;
     private boolean ready = false;
 
-    // Initialize text-to-speech engine
+    /**
+     * Inicializa de forma assíncrona a síntese de voz em português do Brasil.
+     *
+     * @param context Contexto utilizado para inicializar o mecanismo.
+     */
     public SpeechHelper(Context context) {
 
         textToSpeech = new TextToSpeech(
@@ -41,12 +49,21 @@ public class SpeechHelper {
         });
     }
 
-    // Checks if the speech engine is ready
+    /**
+     * Informa se a síntese de voz foi inicializada com um idioma compatível.
+     *
+     * @return true se o mecanismo estiver pronto.
+     */
     public boolean isReady() {
         return ready;
     }
 
-    // Converts text into speech
+    /**
+     * Solicita a leitura do texto, substituindo a fila de reprodução anterior.
+     *
+     * @param text Texto a ser sintetizado.
+     * @return true se a solicitação de reprodução for aceita.
+     */
     public boolean speak(String text) {
 
         if (!ready || textToSpeech == null) {
@@ -60,7 +77,9 @@ public class SpeechHelper {
                 "DomaAssistSpeech") == TextToSpeech.SUCCESS;
     }
 
-    // Stops speech playback
+    /**
+     * Interrompe a reprodução em andamento.
+     */
     public void stop() {
 
         if (textToSpeech != null) {
@@ -68,7 +87,9 @@ public class SpeechHelper {
         }
     }
 
-    // Releases engine resources
+    /**
+     * Interrompe a reprodução e libera os recursos do mecanismo de voz.
+     */
     public void shutdown() {
 
         ready = false;

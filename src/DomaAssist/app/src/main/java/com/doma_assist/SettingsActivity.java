@@ -5,6 +5,9 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+/**
+ * Organiza o acesso às configurações de áudio e às simulações de notificações.
+ */
 public class SettingsActivity extends AppCompatActivity {
 
     @Override
@@ -18,7 +21,6 @@ public class SettingsActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_settings);
 
-        // Audio settings
 
         findViewById(R.id.buttonAudioSettings)
                 .setOnClickListener(v -> {
@@ -31,7 +33,6 @@ public class SettingsActivity extends AppCompatActivity {
                     startActivity(intent);
                 });
 
-        // Notification settings
 
         findViewById(R.id.buttonNotifications)
                 .setOnClickListener(v -> {
@@ -44,7 +45,6 @@ public class SettingsActivity extends AppCompatActivity {
                     startActivity(intent);
                 });
 
-        // Back navigation
 
         findViewById(R.id.buttonBack)
                 .setOnClickListener(v -> finish());

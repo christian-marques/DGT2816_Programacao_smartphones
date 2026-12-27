@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/doma_background">
 
-    <!-- Relative screen positions -->
+    <!-- Guias proporcionais para a tela circular. -->
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideTitle"
@@ -23,7 +23,7 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.62" />
 
-    <!-- Screen title -->
+    <!-- Título da tela. -->
 
     <TextView
         android:id="@+id/textTitle"
@@ -41,7 +41,7 @@
         android:drawableTop="@drawable/ic_instructions_small"
         android:drawablePadding="2dp" />
 
-    <!-- Instruction category -->
+    <!-- Categoria da orientação. -->
 
     <TextView
         android:id="@+id/textSubtitle"
@@ -55,7 +55,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Instruction content -->
+    <!-- Conteúdo da orientação. -->
 
     <TextView
         android:id="@+id/textInstruction"
@@ -71,7 +71,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Instruction playback -->
+    <!-- Acionamento da leitura da orientação. -->
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonListen"
@@ -99,7 +99,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Back navigation -->
+    
 
     <Button
         android:id="@+id/buttonBack"

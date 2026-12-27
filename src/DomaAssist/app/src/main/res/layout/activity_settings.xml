@@ -26,6 +26,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Acesso aos módulos de configuração. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonAudioSettings"
         android:layout_width="0dp"

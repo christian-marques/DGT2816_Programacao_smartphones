@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/doma_background">
 
-    <!-- Relative screen positions -->
+    <!-- Guias proporcionais para a tela circular. -->
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideIcon"
@@ -23,7 +23,7 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.62" />
 
-    <!-- Warning icon -->
+    <!-- Identificação visual de alerta. -->
 
     <ImageView
         android:id="@+id/imageWarning"
@@ -38,7 +38,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Alert title -->
+    <!-- Título do alerta. -->
 
     <TextView
         android:id="@+id/textTitle"
@@ -54,7 +54,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Alert category -->
+    <!-- Categoria do alerta. -->
 
     <TextView
         android:id="@+id/textSubtitle"
@@ -68,7 +68,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Alert content -->
+    <!-- Conteúdo do alerta. -->
 
     <TextView
         android:id="@+id/textAlert"
@@ -84,7 +84,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Alert playback -->
+    <!-- Acionamento da leitura do alerta. -->
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonListen"
@@ -112,7 +112,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Back navigation -->
+    
 
     <Button
         android:id="@+id/buttonBack"

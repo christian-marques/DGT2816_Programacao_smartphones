@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/doma_background">
 
-    <!-- Relative screen positions -->
+    <!-- Guias proporcionais para a tela circular. -->
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideTitle"
@@ -23,7 +23,7 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.62" />
 
-    <!-- Screen title -->
+    <!-- Título da tela. -->
 
     <TextView
         android:id="@+id/textTitle"
@@ -41,7 +41,7 @@
         android:drawableTop="@drawable/ic_messages_small"
         android:drawablePadding="2dp" />
 
-    <!-- Message category -->
+    <!-- Categoria do comunicado. -->
 
     <TextView
         android:id="@+id/textSubtitle"
@@ -55,7 +55,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Message content -->
+    <!-- Conteúdo do comunicado. -->
 
     <TextView
         android:id="@+id/textMessage"
@@ -71,7 +71,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Message playback -->
+    <!-- Acionamento da leitura do comunicado. -->
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonListen"
@@ -99,7 +99,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Back navigation -->
+    
 
     <Button
         android:id="@+id/buttonBack"

@@ -11,6 +11,10 @@ import com.doma_assist.audio.AudioHelper;
 import com.doma_assist.voice.SpeechHelper;
 import com.doma_assist.voice.AutoPlaybackHelper;
 
+/**
+ * Apresenta comunicados internos e permite sua leitura manual ou automática por
+ * síntese de voz.
+ */
 public class MessagesActivity extends AppCompatActivity {
 
     private SpeechHelper speechHelper;
@@ -34,15 +38,13 @@ public class MessagesActivity extends AppCompatActivity {
 
         textMessage = findViewById(R.id.textMessage);
 
-        // Message playback
         Button buttonListen = findViewById(R.id.buttonListen);
         buttonListen.setOnClickListener(v -> listenMessage());
 
-        // Back navigation
         Button buttonBack = findViewById(R.id.buttonBack);
         buttonBack.setOnClickListener(v -> finish());
 
-        // Automatic voice playback
+        // Consome a solicitação de reprodução automática uma única vez.
         if (getIntent().getBooleanExtra(
                 MainActivity.EXTRA_AUTO_PLAY,
                 false)) {

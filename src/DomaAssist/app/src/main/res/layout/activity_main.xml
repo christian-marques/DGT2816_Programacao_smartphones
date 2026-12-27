@@ -14,7 +14,7 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.10" />
 
-    <!-- Application title -->
+    
 
     <TextView
         android:id="@+id/textTitle"
@@ -28,7 +28,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Messages -->
+    
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonMessages"
@@ -57,7 +57,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Instructions -->
+    
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonInstructions"
@@ -86,7 +86,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Security alerts -->
+    
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonAlerts"
@@ -115,7 +115,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Audio settings -->
+    
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonSettings"
@@ -144,7 +144,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Voice recognition -->
+    <!-- Acionamento do reconhecimento de voz. -->
 
     <ImageButton
         android:id="@+id/buttonVoice"

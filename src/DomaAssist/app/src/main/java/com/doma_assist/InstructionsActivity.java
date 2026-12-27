@@ -12,6 +12,10 @@ import com.doma_assist.voice.SpeechHelper;
 import com.doma_assist.voice.AutoPlaybackHelper;
 import com.doma_assist.notification.NotificationHelper;
 
+/**
+ * Apresenta orientações operacionais ou lembretes recebidos por notificação e
+ * permite sua leitura em voz alta.
+ */
 public class InstructionsActivity extends AppCompatActivity {
 
     private SpeechHelper speechHelper;
@@ -35,7 +39,7 @@ public class InstructionsActivity extends AppCompatActivity {
 
         textInstruction = findViewById(R.id.textInstruction);
 
-        // Load custom notification content
+        // Aplica o conteúdo recebido antes de solicitar a leitura automática.
 
         String notificationTitle = getIntent().getStringExtra(
                 NotificationHelper.EXTRA_TITLE
@@ -57,15 +61,13 @@ public class InstructionsActivity extends AppCompatActivity {
             textInstruction.setText(notificationContent);
         }
 
-        // Instruction playback
         Button buttonListen = findViewById(R.id.buttonListen);
         buttonListen.setOnClickListener(v -> listenInstruction());
 
-        // Back navigation
         Button buttonBack = findViewById(R.id.buttonBack);
         buttonBack.setOnClickListener(v -> finish());
 
-        // Automatic voice playback
+        // Consome a solicitação de reprodução automática uma única vez.
         if (getIntent().getBooleanExtra(
                 MainActivity.EXTRA_AUTO_PLAY,
                 false)) {

@@ -9,6 +9,10 @@ import android.speech.SpeechRecognizer;
 
 import java.util.ArrayList;
 
+/**
+ * Gerencia sessões de reconhecimento de fala e encaminha resultados ou falhas ao
+ * consumidor.
+ */
 public class VoiceRecognitionHelper {
 
     private SpeechRecognizer speechRecognizer;
@@ -16,6 +20,9 @@ public class VoiceRecognitionHelper {
     private final Callback callback;
     private boolean listening = false;
 
+    /**
+     * Eventos disponibilizados ao consumidor da sessão de reconhecimento.
+     */
     public interface Callback {
 
         void onListening();
@@ -25,6 +32,12 @@ public class VoiceRecognitionHelper {
         void onError(int errorCode);
     }
 
+    /**
+     * Configura o reconhecedor e o consumidor de seus eventos.
+     *
+     * @param context Contexto utilizado pelo serviço de reconhecimento.
+     * @param callback Destino dos eventos de reconhecimento.
+     */
     public VoiceRecognitionHelper(
             Context context,
             Callback callback) {
@@ -33,11 +46,17 @@ public class VoiceRecognitionHelper {
         this.callback = callback;
     }
 
+    /**
+     * Consulta a disponibilidade de um serviço de reconhecimento de fala.
+     *
+     * @return true se houver um serviço disponível.
+     */
     public boolean isAvailable() {
 
         return SpeechRecognizer.isRecognitionAvailable(context);
     }
 
+    // Encaminha apenas o primeiro resultado final da sessão.
     private void initialize() {
 
         speechRecognizer =
@@ -106,6 +125,11 @@ public class VoiceRecognitionHelper {
                 });
     }
 
+    /**
+     * Inicia uma sessão de reconhecimento em português do Brasil.
+     *
+     * @return true se a sessão tiver sido solicitada.
+     */
     public boolean startListening() {
 
         if (!isAvailable() || listening) {
@@ -142,6 +166,9 @@ public class VoiceRecognitionHelper {
         return true;
     }
 
+    /**
+     * Cancela a sessão atual sem destruir o reconhecedor.
+     */
     public void cancel() {
 
         if (speechRecognizer != null) {
@@ -151,6 +178,9 @@ public class VoiceRecognitionHelper {
         listening = false;
     }
 
+    /**
+     * Cancela a sessão e libera o reconhecedor.
+     */
     public void destroy() {
 
         if (speechRecognizer != null) {

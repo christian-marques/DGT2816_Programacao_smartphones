@@ -18,6 +18,10 @@ import com.doma_assist.voice.SpeechHelper;
 import com.doma_assist.voice.VoiceRecognitionHelper;
 import com.doma_assist.voice.VoiceCommandHelper;
 
+/**
+ * Apresenta o menu principal e coordena a navegação manual, os comandos de voz e as
+ * respostas sonoras.
+ */
 public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_AUTO_PLAY =
@@ -30,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageButton buttonVoice;
     private boolean recognitionActive = false;
 
-    // Microphone permission
+    // Retoma o reconhecimento somente após a autorização do usuário.
 
     private final ActivityResultLauncher<String> microphonePermission =
             registerForActivityResult(
@@ -60,7 +64,6 @@ public class MainActivity extends AppCompatActivity {
         audioHelper = new AudioHelper(this);
         speechHelper = new SpeechHelper(this);
 
-        // Manual navigation
 
         findViewById(R.id.buttonMessages)
                 .setOnClickListener(v ->
@@ -78,7 +81,6 @@ public class MainActivity extends AppCompatActivity {
                 .setOnClickListener(v ->
                         openScreen(SettingsActivity.class, false));
 
-        // Voice recognition
 
         buttonVoice = findViewById(R.id.buttonVoice);
 
@@ -149,7 +151,6 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    // Check microphone permission
 
     private void requestMicrophoneAccess() {
 
@@ -177,8 +178,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    // Start listening
 
+    // Interrompe a síntese de voz antes de iniciar a captura do microfone.
     private void startVoiceRecognition() {
 
         if (recognitionActive) {
@@ -217,7 +218,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    // Restore microphone button
 
     private void resetVoiceButton() {
 
@@ -235,7 +235,6 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    // Interpret and execute commands
 
     private void executeVoiceCommand(String text) {
 
@@ -274,8 +273,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    // Open application screens
 
+    // A reprodução automática é solicitada apenas na navegação que exige leitura imediata.
     private void openScreen(
             Class<?> activityClass,
             boolean autoPlay) {
@@ -290,7 +289,6 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    // Speak direct responses
 
     private void speakResponse(int stringResource) {
 

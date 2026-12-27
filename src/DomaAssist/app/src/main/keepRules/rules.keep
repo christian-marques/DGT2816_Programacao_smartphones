@@ -1,12 +1,12 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+# Adicione aqui as regras específicas do projeto para o R8.
+# O AGP reúne os arquivos de regras de src/main/keepRules para o R8.
 #
-# For more details, see
+# Para mais detalhes, consulte:
 #   https://d.android.com/r/tools/r8/keep-rules
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
+# Se o projeto utilizar WebView com JavaScript, descomente a regra abaixo
+# e informe o nome totalmente qualificado da interface JavaScript.
+# Exemplo:
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}

@@ -5,19 +5,32 @@ import android.content.pm.PackageManager;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 
+/**
+ * Consulta as saídas de áudio disponíveis no dispositivo, incluindo alto-falante
+ * integrado e Bluetooth A2DP.
+ */
 public class AudioHelper {
 
     private final Context context;
     private final AudioManager audioManager;
 
-    // Constructor
+    /**
+     * Inicializa o acesso aos serviços de áudio do sistema.
+     *
+     * @param context Contexto utilizado para consultar os serviços do Android.
+     */
     public AudioHelper(Context context) {
         this.context = context;
         this.audioManager = (AudioManager)
                 context.getSystemService(Context.AUDIO_SERVICE);
     }
 
-    // Checks if an audio output is available
+    /**
+     * Verifica se existe uma saída de áudio do tipo solicitado.
+     *
+     * @param type Tipo de saída definido em AudioDeviceInfo.
+     * @return true se uma saída desse tipo estiver disponível.
+     */
     public boolean audioOutputAvailable(int type) {
 
         if (!context.getPackageManager().hasSystemFeature(
@@ -41,13 +54,21 @@ public class AudioHelper {
         return false;
     }
 
-    // Checks the built-in speaker
+    /**
+     * Verifica a disponibilidade do alto-falante integrado.
+     *
+     * @return true se a saída integrada estiver disponível.
+     */
     public boolean isSpeakerAvailable() {
         return audioOutputAvailable(
                 AudioDeviceInfo.TYPE_BUILTIN_SPEAKER);
     }
 
-    // Checks the Bluetooth headset
+    /**
+     * Verifica a presença de uma saída Bluetooth A2DP.
+     *
+     * @return true se uma saída A2DP estiver disponível.
+     */
     public boolean isBluetoothHeadsetConnected() {
         return audioOutputAvailable(
                 AudioDeviceInfo.TYPE_BLUETOOTH_A2DP);

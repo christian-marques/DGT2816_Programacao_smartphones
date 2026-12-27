@@ -14,6 +14,10 @@ import com.doma_assist.audio.AudioMonitor;
 import com.doma_assist.voice.SpeechHelper;
 
 
+/**
+ * Apresenta o estado das saídas de áudio, permite abrir as configurações Bluetooth
+ * e testar a síntese de voz.
+ */
 public class AudioSettingsActivity extends AppCompatActivity {
 
     private AudioHelper audioHelper;
@@ -27,21 +31,17 @@ public class AudioSettingsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Hide the title bar
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
 
         setContentView(R.layout.activity_audio_settings);
 
-        // Initialize audio helper
         audioHelper = new AudioHelper(this);
 
-        // Bind interface components
         textSpeaker = findViewById(R.id.textSpeaker);
         textBluetooth = findViewById(R.id.textBluetooth);
 
-        // Initialize audio monitor
         audioMonitor = new AudioMonitor(
                 this, this::updateAudioStatus);
 
@@ -49,9 +49,7 @@ public class AudioSettingsActivity extends AppCompatActivity {
         buttonBluetooth.setOnClickListener(
                 v -> openBluetoothSettings());
 
-        // Initialize speech engine
         speechHelper = new SpeechHelper(this);
-        // Configure audio test button
         Button buttonTestAudio = findViewById(R.id.buttonTestAudio);
         buttonTestAudio.setOnClickListener(
                 v -> testAudio());
@@ -64,17 +62,14 @@ public class AudioSettingsActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
 
-        // Update current audio status
         updateAudioStatus();
 
-        // Start monitoring audio devices
         audioMonitor.startMonitoring();
     }
 
     @Override
     protected void onStop() {
 
-        // Stop monitoring audio devices
         audioMonitor.stopMonitoring();
 
         super.onStop();
@@ -136,7 +131,6 @@ public class AudioSettingsActivity extends AppCompatActivity {
     }
     private void testAudio() {
 
-        // Check available audio outputs
         if (!audioHelper.isSpeakerAvailable()
                 && !audioHelper.isBluetoothHeadsetConnected()) {
 
@@ -148,7 +142,6 @@ public class AudioSettingsActivity extends AppCompatActivity {
             return;
         }
 
-        // Check speech engine availability
         if (!speechHelper.isReady()) {
 
             Toast.makeText(
@@ -159,7 +152,6 @@ public class AudioSettingsActivity extends AppCompatActivity {
             return;
         }
 
-        // Play test message
         boolean started = speechHelper.speak(
                 getString(R.string.test_audio_message));
 

@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/doma_background">
 
-    <!-- Relative vertical positions -->
+    <!-- Guias de posicionamento vertical proporcional. -->
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideTitle"
@@ -58,7 +58,7 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.79" />
 
-    <!-- Audio devices title -->
+    <!-- Título da tela de áudio. -->
 
     <TextView
         android:id="@+id/textTitle"
@@ -74,7 +74,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Speaker status -->
+    <!-- Estado do alto-falante integrado. -->
 
     <LinearLayout
         android:id="@+id/rowSpeaker"
@@ -105,7 +105,7 @@
 
     </LinearLayout>
 
-    <!-- Status divider -->
+    
 
     <View
         android:id="@+id/dividerAudio"
@@ -117,7 +117,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Bluetooth status -->
+    <!-- Estado da saída Bluetooth. -->
 
     <LinearLayout
         android:id="@+id/rowBluetooth"
@@ -148,7 +148,7 @@
 
     </LinearLayout>
 
-    <!-- Bluetooth connection button -->
+    <!-- Acesso às configurações Bluetooth. -->
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonBluetooth"
@@ -176,7 +176,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Audio playback button -->
+    <!-- Acionamento do teste de áudio. -->
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonTestAudio"
@@ -204,7 +204,7 @@
         app:iconTint="@color/doma_text_primary"
         app:iconGravity="textStart" />
 
-    <!-- Back navigation -->
+    
 
     <Button
         android:id="@+id/buttonBack"

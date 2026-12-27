@@ -20,6 +20,10 @@ import com.doma_assist.MainActivity;
 import com.doma_assist.MessagesActivity;
 import com.doma_assist.R;
 
+/**
+ * Configura canais e publica notificações locais com navegação para as telas
+ * correspondentes.
+ */
 public class NotificationHelper {
 
     private static final String CHANNEL_GENERAL =
@@ -42,6 +46,11 @@ public class NotificationHelper {
 
     private final Context context;
 
+    /**
+     * Inicializa o gerenciador e registra os canais de notificação.
+     *
+     * @param context Contexto utilizado para acessar os serviços do sistema.
+     */
     public NotificationHelper(Context context) {
 
         this.context = context.getApplicationContext();
@@ -49,7 +58,6 @@ public class NotificationHelper {
         createChannels();
     }
 
-    // Notification channels
 
     private void createChannels() {
 
@@ -94,8 +102,12 @@ public class NotificationHelper {
         manager.createNotificationChannel(reminderChannel);
     }
 
-    // Permission validation
 
+    /**
+     * Verifica a autorização de publicação e a habilitação global das notificações.
+     *
+     * @return true se a publicação estiver autorizada globalmente.
+     */
     public boolean canNotify() {
 
         if (Build.VERSION.SDK_INT >= 33) {
@@ -114,8 +126,13 @@ public class NotificationHelper {
                 .areNotificationsEnabled();
     }
 
-    // Select notification type
 
+    /**
+     * Seleciona o conteúdo e a tela de destino conforme o tipo de notificação.
+     *
+     * @param type Identificador do tipo de notificação.
+     * @return true se a solicitação de publicação for aceita.
+     */
     public boolean sendNotification(int type) {
 
         switch (type) {
@@ -169,8 +186,8 @@ public class NotificationHelper {
         }
     }
 
-    // Build and display notification
 
+    // Vincula a notificação à tela de destino e solicita leitura ao abrir.
     @SuppressLint("MissingPermission")
     private boolean showNotification(
             int notificationId,

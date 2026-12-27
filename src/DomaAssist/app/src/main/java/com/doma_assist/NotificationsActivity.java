@@ -18,13 +18,17 @@ import androidx.core.content.ContextCompat;
 import com.doma_assist.notification.NotificationHelper;
 import com.doma_assist.notification.ReminderReceiver;
 
+/**
+ * Permite simular notificações locais e programar um lembrete por meio do
+ * AlarmManager.
+ */
 public class NotificationsActivity extends AppCompatActivity {
 
     private NotificationHelper notificationHelper;
 
     private int pendingType = 0;
 
-    // Notification permission
+    // Preserva a ação solicitada durante o pedido de permissão.
 
     private final ActivityResultLauncher<String>
             notificationPermission = registerForActivityResult(
@@ -69,7 +73,6 @@ public class NotificationsActivity extends AppCompatActivity {
                     savedInstanceState.getInt("pendingType", 0);
         }
 
-        // Message notification
 
         findViewById(R.id.buttonNotifyMessage)
                 .setOnClickListener(v ->
@@ -77,7 +80,6 @@ public class NotificationsActivity extends AppCompatActivity {
                                 NotificationHelper.TYPE_MESSAGE
                         ));
 
-        // Instruction notification
 
         findViewById(R.id.buttonNotifyInstruction)
                 .setOnClickListener(v ->
@@ -85,7 +87,6 @@ public class NotificationsActivity extends AppCompatActivity {
                                 NotificationHelper.TYPE_INSTRUCTION
                         ));
 
-        // Alert notification
 
         findViewById(R.id.buttonNotifyAlert)
                 .setOnClickListener(v ->
@@ -93,7 +94,6 @@ public class NotificationsActivity extends AppCompatActivity {
                                 NotificationHelper.TYPE_ALERT
                         ));
 
-        // Scheduled reminder
 
         findViewById(R.id.buttonReminder)
                 .setOnClickListener(v ->
@@ -101,13 +101,11 @@ public class NotificationsActivity extends AppCompatActivity {
                                 NotificationHelper.TYPE_REMINDER
                         ));
 
-        // Back navigation
 
         findViewById(R.id.buttonBack)
                 .setOnClickListener(v -> finish());
     }
 
-    // Request permission when necessary
 
     private void requestNotification(int type) {
 
@@ -129,7 +127,6 @@ public class NotificationsActivity extends AppCompatActivity {
         executeAction(type);
     }
 
-    // Execute selected action
 
     private void executeAction(int type) {
 
@@ -156,8 +153,8 @@ public class NotificationsActivity extends AppCompatActivity {
         }
     }
 
-    // Schedule a reminder
 
+    // Utiliza o relógio monotônico do sistema e um agendamento não exato.
     private void scheduleReminder() {
 
         AlarmManager alarmManager =

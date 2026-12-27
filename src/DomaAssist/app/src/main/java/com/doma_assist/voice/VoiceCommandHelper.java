@@ -3,8 +3,13 @@ package com.doma_assist.voice;
 import java.text.Normalizer;
 import java.util.Locale;
 
+/**
+ * Classifica frases reconhecidas em comandos do aplicativo por meio de palavras-
+ * chave normalizadas.
+ */
 public class VoiceCommandHelper {
 
+    /** Comandos suportados pelo interpretador. */
     public enum Command {
         MESSAGES,
         INSTRUCTIONS,
@@ -15,6 +20,13 @@ public class VoiceCommandHelper {
         UNKNOWN
     }
 
+    /**
+     * Classifica a frase conforme as palavras-chave reconhecidas e a ordem de
+     * prioridade das regras.
+     *
+     * @param speech Texto retornado pelo reconhecedor de fala.
+     * @return Comando identificado ou UNKNOWN quando não há correspondência.
+     */
     public static Command interpret(String speech) {
 
         if (speech == null || speech.trim().isEmpty()) {
@@ -23,7 +35,6 @@ public class VoiceCommandHelper {
 
         String text = normalize(speech);
 
-        // Help
         if (containsAny(text,
                 "ajuda",
                 "comandos disponiveis",
@@ -33,7 +44,6 @@ public class VoiceCommandHelper {
             return Command.HELP;
         }
 
-        // Audio test
         if (containsAny(text,
                 "testar audio",
                 "teste de audio",
@@ -44,7 +54,6 @@ public class VoiceCommandHelper {
             return Command.TEST_AUDIO;
         }
 
-        // Security alerts
         if (containsAny(text,
                 "alerta",
                 "alertas",
@@ -55,7 +64,6 @@ public class VoiceCommandHelper {
             return Command.ALERTS;
         }
 
-        // Instructions
         if (containsAny(text,
                 "instrucao",
                 "instrucoes",
@@ -66,7 +74,6 @@ public class VoiceCommandHelper {
             return Command.INSTRUCTIONS;
         }
 
-        // Messages
         if (containsAny(text,
                 "mensagem",
                 "mensagens",
@@ -80,7 +87,6 @@ public class VoiceCommandHelper {
             return Command.MESSAGES;
         }
 
-        // Audio settings
         if (containsAny(text,
                 "configuracao",
                 "configuracoes",
@@ -94,6 +100,7 @@ public class VoiceCommandHelper {
         return Command.UNKNOWN;
     }
 
+    // Remove acentos e pontuação para reduzir variações na interpretação.
     private static String normalize(String text) {
 
         String normalized = Normalizer.normalize(

@@ -8,6 +8,9 @@ import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+/**
+ * Apresenta a animação de abertura e encaminha o usuário ao menu principal.
+ */
 public class SplashActivity extends AppCompatActivity {
 
     private static final long SPLASH_DURATION = 1500;
@@ -55,7 +58,6 @@ public class SplashActivity extends AppCompatActivity {
         }
     }
 
-    // Configure initial animation state
 
     private void configureAnimation() {
 
@@ -67,7 +69,6 @@ public class SplashActivity extends AppCompatActivity {
         splashProgress.setAlpha(0f);
     }
 
-    // Animate splash elements
 
     private void startAnimation() {
 
@@ -94,8 +95,8 @@ public class SplashActivity extends AppCompatActivity {
                 .start();
     }
 
-    // Navigate to the main menu
 
+    // Remove a abertura da pilha de navegação após encaminhar ao menu.
     private void openMainActivity() {
 
         if (navigationStarted || isFinishing()) {
